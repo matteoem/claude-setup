@@ -1,0 +1,9 @@
+{
+  "name": "metodo",
+  "description": "Generic engineering method for Claude Code: decide before building (grilling), a red feedback loop before debugging (diagnosing-bugs), TDD, deep-module design (codebase-design), a verification harness for every project, a project CLAUDE.md written by interview, a generate-and-review loop for generated artifacts, and a whole-repo audit. Includes a routing reminder hook.",
+  "author": {
+    "name": "matteoem"
+  },
+  "license": "MIT (own skills); third-party skills keep their licenses, see THIRD_PARTY.md",
+  "repository": "https://github.com/matteoem/claude-setup"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "claude-setup",
+  "owner": {
+    "name": "matteoem"
+  },
+  "description": "Plugin per Claude Code: un metodo di lavoro generico per programmare con Claude.",
+  "plugins": [
+    {
+      "name": "metodo",
+      "source": "./plugins/metodo",
+      "description": "Generic engineering method: decide before building (grilling), a red feedback loop before debugging, TDD, the smallest change that does the whole job, verification harness, project CLAUDE.md by interview, generate-and-review, whole-repo audit. Includes a routing reminder hook."
+    }
+  ]
+}
