@@ -66,6 +66,9 @@ params to reach states (`?date=`, `?unlock`, `?scenario=`). A small debug object
 in dev (`window.__app.log()`, `.state`, `.why()` = what is keeping the app busy). The event
 log lives in memory/localStorage and the driver reads it. Speed mode for tests (shorter
 animations) that the driver always turns on.
+To look around and debug by hand during the work (console, network, DOM, a screenshot), a
+browser MCP such as Chrome DevTools MCP (plugin `strumenti`); anything checked twice becomes a
+driver script, because the MCP session leaves nothing that runs again.
 
 **Backend / CLI / data product.** Fixtures and a temp database per test; autouse fixtures that
 point paid APIs at a dead port and clear secret env vars. Golden-output diffs: run on a copy of

@@ -1,9 +1,12 @@
 # claude-setup
 
-Un marketplace di plugin per [Claude Code](https://claude.com/claude-code). Per ora contiene un
-plugin, `metodo`: un metodo di lavoro generico per programmare con Claude. Si decide prima di
-costruire, si riproduce un bug prima di cercarne la causa, si fa la modifica più piccola che
-risolve tutto e si dice sempre cosa non è stato verificato.
+Un marketplace di plugin per [Claude Code](https://claude.com/claude-code), con due plugin:
+
+- `metodo`, **come** lavorare: un metodo generico per programmare con Claude. Si decide prima di
+  costruire, si riproduce un bug prima di cercarne la causa, si fa la modifica più piccola che
+  risolve tutto e si dice sempre cosa non è stato verificato.
+- `strumenti`, **con cosa** lavorare: server MCP condivisi, a versione fissata, così chi usa il
+  metodo ha anche gli stessi strumenti. Si installa a parte, solo se li vuoi.
 
 ## Le skill
 
@@ -25,12 +28,25 @@ In più un **hook** che a ogni messaggio aggiunge al contesto un promemoria brev
 usare e le regole del metodo. Stampa soltanto un testo
 (`plugins/metodo/hooks/routing-reminder.json`), non esegue altro.
 
+## Gli strumenti
+
+| Server MCP | A cosa serve | Note |
+|---|---|---|
+| `chrome-devtools` ([Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp), 1.14.0) | aprire e comandare un Chrome: navigare, cliccare, leggere console, rete e DOM, screenshot, tracce di performance. Per il debug delle web app | serve Node.js (`npx`). Parte con `cmd /c npx` perché su Windows `npx` lanciato direttamente non si avvia; su Mac e Linux, dove `cmd` non c'è, va tolto `"cmd", "/c"` dalla configurazione. Usa un profilo di Chrome suo, sempre lo stesso: un login fatto lì resta, ma può girare un solo Chrome alla volta fra tutte le sessioni aperte |
+
+Per aggiungerne uno: una voce in `plugins/strumenti/.mcp.json`, sempre con la versione fissata, e
+una riga in questa tabella. Se un progetto ha già lo stesso server nel suo `.mcp.json`, toglilo
+da lì, altrimenti in quel progetto ne girano due.
+
 ## Installare
 
 ```
 claude plugin marketplace add matteoem/claude-setup
 claude plugin install metodo@claude-setup
+claude plugin install strumenti@claude-setup
 ```
+
+L'ultima riga solo se vuoi gli strumenti.
 
 Poi una sessione nuova, o `/reload-plugins` in quella aperta. Le skill si chiamano
 `metodo:grilling`, `metodo:diagnosing-bugs` e così via.
@@ -59,6 +75,7 @@ manca: se il tuo `CLAUDE.md` globale ha già regole su test o commit, tieni una 
 ```
 claude plugin marketplace update claude-setup
 claude plugin update metodo@claude-setup
+claude plugin update strumenti@claude-setup
 ```
 
 poi `/reload-plugins`.

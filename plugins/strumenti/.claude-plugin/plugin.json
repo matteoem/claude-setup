@@ -1,0 +1,7 @@
+{
+  "name": "strumenti",
+  "description": "Shared tools for Claude Code, opt-in: MCP servers at pinned versions. Today: Chrome DevTools MCP (drive and inspect a browser to debug web apps).",
+  "author": { "name": "matteoem" },
+  "license": "MIT",
+  "repository": "https://github.com/matteoem/claude-setup"
+}
